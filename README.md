@@ -1,32 +1,25 @@
-# React + TypeScript + Vite
+# 中国象棋全栈应用
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+![CI](https://github.com/zhoullwxy/xiangqi/actions/workflows/ci.yml/badge.svg)
 
-Currently, two official plugins are available:
+## 功能
+- 完整中国象棋规则引擎（走法校验、蹩马腿、塞象眼、炮翻山、将帅照面、将军/将死/困毙）
+- 人机对战 AI：入门（随机）/ 进阶（Minimax 2层）/ 大师（迭代加深 + Alpha-Beta 剪枝，最高4层）
+- 双人对弈、悔棋、重新开始
+- 棋谱记录、吃子展示
+- MySQL 对局存档、历史对局列表、点击复盘
+- Docker Compose 一键部署前端 + 后端 + MySQL
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 技术栈
+- 前端：React + TypeScript + Vite + SVG 棋盘
+- 规则与 AI：纯 TypeScript
+- 后端：Node.js + Express + mysql2
+- 数据库：MySQL 8.0（Docker）
+- 部署：Docker Compose + Nginx
 
-## React Compiler
+## 架构
+浏览器 → Nginx(8080) → `/api` 代理 → Express(4000) → MySQL(3306)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 一键启动
+```bash
+docker compose up -d --build
